@@ -26,6 +26,15 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/4bd851be5"
       ]
+    },
+    {
+      "what": [
+        "purging the captured requests of a single route in the integration gateway profiler removing the captured requests of all routes"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/0a7252ed5",
+        "https://github.com/cortezaproject/corteza/commit/0e148a483"
+      ]
     }
   ],
   "security": [

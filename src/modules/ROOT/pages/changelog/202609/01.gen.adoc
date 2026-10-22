@@ -11,6 +11,8 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}712a4ee[`712a4ee`]).
 * Fixed records failing to save, with "model 0 does not exist", in a module with record revisions enabled after its namespace was cloned or imported, until the server restarted; the import now registers the module's revisions model too
 ({CORTEZA_COMMIT_BASE}4bd851b[`4bd851b`]).
+* Fixed purging the captured requests of a single route in the integration gateway profiler removing the captured requests of all routes
+({CORTEZA_COMMIT_BASE}0a7252e[`0a7252e`], {CORTEZA_COMMIT_BASE}0e148a4[`0e148a4`]).
 
 .[#2026_09_01-security]#<<2026_09_01-security,Security:>>#
 * Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging a route requires permission to update it, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36

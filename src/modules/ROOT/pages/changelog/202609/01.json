@@ -2,7 +2,6 @@
   "meta": {
     "releasedOn": "TBD"
   },
-
   "fixed": [
     {
       "what": [
@@ -26,6 +25,17 @@
       ],
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/4bd851be5"
+      ]
+    }
+  ],
+  "security": [
+    {
+      "what": [
+        "Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging a route requires permission to update it, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/16ae6a025",
+        "https://github.com/cortezaproject/corteza/commit/b3315b082"
       ]
     }
   ]

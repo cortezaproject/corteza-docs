@@ -46,6 +46,32 @@
         "https://github.com/cortezaproject/corteza/commit/16ae6a025",
         "https://github.com/cortezaproject/corteza/commit/b3315b082"
       ]
+    },
+    {
+      "what": [
+        "Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging the captured requests of a route requires permission to update it and purging all of them requires permission to update every profiled route, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/16ae6a025",
+        "https://github.com/cortezaproject/corteza/commit/b3315b082",
+        "https://github.com/cortezaproject/corteza/commit/aeb0f0d5e"
+      ]
+    },
+    {
+      "what": [
+        "Blocked IPv6 forms of restricted IPv4 addresses in HTTP requests to user controlled destinations. IPv4-compatible, IPv4-translated, local-use NAT64 and Teredo addresses are now checked against the IPv4 address they carry, the Azure platform address 168.63.129.16 is blocked as a cloud metadata endpoint, and the private restriction also blocks the special-purpose ranges IANA lists as not globally reachable, addressing GHSA-r2c9-83g6-mvgm"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/60ea84b60"
+      ]
+    },
+    {
+      "what": [
+        "Checked the destination of HTTP requests to user controlled destinations sent through an outbound HTTP proxy, which let such requests reach restricted addresses through the proxy and refused all of them under the private restriction. The destination is now checked before the request is sent to the proxy, and the configured proxy itself is always reachable, addressing GHSA-r2c9-83g6-mvgm"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/26e4f1c7c"
+      ]
     }
   ]
 }

@@ -33,3 +33,5 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}396c0ec[`396c0ec`]).
 * Checked the origin of form submissions on the auth pages, which did not check the Referer header of requests served over HTTPS. Submissions must now come from the auth pages themselves or the host of AUTH_BASE_URL, and plain HTTP origins are refused when served over HTTPS. Servers that run behind an HTTPS proxy should set HTTP_SSL_TERMINATED
 ({CORTEZA_COMMIT_BASE}8ab7749[`8ab7749`]).
+* Updated the dependencies of Corredor and the JavaScript library. follow-redirects let a redirect to another origin keep the authorization header of requests to the API, moment let a crafted locale name load files outside its locale directory, and fast-copy and qs could exhaust the stack or crash on crafted values
+({CORTEZA_COMMIT_BASE}7800d64[`7800d64`], {SERVER_CORREDOR_COMMIT_BASE}1badc34[`1badc34`]).

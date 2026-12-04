@@ -112,6 +112,15 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/8ab7749c6"
       ]
+    },
+    {
+      "what": [
+        "Updated the dependencies of Corredor and the JavaScript library. follow-redirects let a redirect to another origin keep the authorization header of requests to the API, moment let a crafted locale name load files outside its locale directory, and fast-copy and qs could exhaust the stack or crash on crafted values"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/7800d64db",
+        "https://github.com/cortezaproject/corteza-server-corredor/commit/1badc34"
+      ]
     }
   ]
 }

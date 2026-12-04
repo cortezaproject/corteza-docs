@@ -13,6 +13,8 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}4bd851b[`4bd851b`]).
 * Fixed purging the captured requests of a single route in the integration gateway profiler removing the captured requests of all routes
 ({CORTEZA_COMMIT_BASE}0a7252e[`0a7252e`], {CORTEZA_COMMIT_BASE}0e148a4[`0e148a4`]).
+* Fixed plain text error responses garbling error messages that contain a percent sign
+({CORTEZA_COMMIT_BASE}5122ff7[`5122ff7`]).
 
 .[#2026_09_01-security]#<<2026_09_01-security,Security:>>#
 * Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging a route requires permission to update it, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36
@@ -23,3 +25,11 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}60ea84b[`60ea84b`]).
 * Checked the destination of HTTP requests to user controlled destinations sent through an outbound HTTP proxy, which let such requests reach restricted addresses through the proxy and refused all of them under the private restriction. The destination is now checked before the request is sent to the proxy, and the configured proxy itself is always reachable, addressing GHSA-r2c9-83g6-mvgm
 ({CORTEZA_COMMIT_BASE}26e4f1c[`26e4f1c`]).
+* Updated Go to 1.26.11, as Go 1.25 no longer receives security fixes. This addresses vulnerabilities in the HTTP/1 and HTTP/2 servers, MIME header parsing, certificate verification and HTML templates of the Go standard library
+({CORTEZA_COMMIT_BASE}7c0a8d1[`7c0a8d1`]).
+* Updated the SAML library to 0.5.2, which let an unauthenticated SAML response crash the request handling it, and the golang.org/x networking, cryptography and image libraries. SAML sessions are now also checked for their audience and issuer
+({CORTEZA_COMMIT_BASE}bd86c75[`bd86c75`]).
+* Updated the rich text editor dependencies, which let pasted content run scripts in the editor and let a crafted link reference slow down rendering
+({CORTEZA_COMMIT_BASE}396c0ec[`396c0ec`]).
+* Checked the origin of form submissions on the auth pages, which did not check the Referer header of requests served over HTTPS. Submissions must now come from the auth pages themselves or the host of AUTH_BASE_URL, and plain HTTP origins are refused when served over HTTPS. Servers that run behind an HTTPS proxy should set HTTP_SSL_TERMINATED
+({CORTEZA_COMMIT_BASE}8ab7749[`8ab7749`]).

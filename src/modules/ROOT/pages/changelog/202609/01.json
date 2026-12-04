@@ -35,6 +35,14 @@
         "https://github.com/cortezaproject/corteza/commit/0a7252ed5",
         "https://github.com/cortezaproject/corteza/commit/0e148a483"
       ]
+    },
+    {
+      "what": [
+        "plain text error responses garbling error messages that contain a percent sign"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/5122ff7f9"
+      ]
     }
   ],
   "security": [
@@ -71,6 +79,38 @@
       ],
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/26e4f1c7c"
+      ]
+    },
+    {
+      "what": [
+        "Updated Go to 1.26.11, as Go 1.25 no longer receives security fixes. This addresses vulnerabilities in the HTTP/1 and HTTP/2 servers, MIME header parsing, certificate verification and HTML templates of the Go standard library"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/7c0a8d18c"
+      ]
+    },
+    {
+      "what": [
+        "Updated the SAML library to 0.5.2, which let an unauthenticated SAML response crash the request handling it, and the golang.org/x networking, cryptography and image libraries. SAML sessions are now also checked for their audience and issuer"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/bd86c7587"
+      ]
+    },
+    {
+      "what": [
+        "Updated the rich text editor dependencies, which let pasted content run scripts in the editor and let a crafted link reference slow down rendering"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/396c0ec76"
+      ]
+    },
+    {
+      "what": [
+        "Checked the origin of form submissions on the auth pages, which did not check the Referer header of requests served over HTTPS. Submissions must now come from the auth pages themselves or the host of AUTH_BASE_URL, and plain HTTP origins are refused when served over HTTPS. Servers that run behind an HTTPS proxy should set HTTP_SSL_TERMINATED"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/8ab7749c6"
       ]
     }
   ]

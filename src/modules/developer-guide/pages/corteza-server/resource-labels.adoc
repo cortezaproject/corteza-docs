@@ -63,22 +63,137 @@ The `key` must pass this regular expression: `^[A-Za-z][0-9A-Za-z_\-.]\*[A-Za-z0
 ====
 
 `value`::
-    The label values is a regular `string` value with no other constraints.
+    The label value is either a single `string` or a list of strings.
 
 == Assigning labels
 
-.When a `label` is provided, the resource must support the following cases:
-* If the `label` parameter is *empty*, *remove all labels* from the given *resource*.
-* If the `label` parameter is *not empty*, *remove missing* labels and *add new labels*.
+Labels are sent and returned as the `labels` object of the resource.
+A single value is a string and multiple values are a list of strings:
 
-If the `label` parameter is *not provided*, no modifications are performed.
+[source,json]
+----
+{
+  "labels": {
+    "department": "sales",
+    "regions": ["emea", "apac"]
+  }
+}
+----
+
+.When a `labels` object is provided, the resource must support the following cases:
+* If the `labels` object is *empty*, *remove all labels* from the given *resource*.
+* If the `labels` object is *not empty*, *remove missing* labels and *add new labels*.
+
+[IMPORTANT]
+====
+Updating a resource replaces its whole set of labels.
+Always send every label you want to keep; labels you leave out are removed.
+====
 
 == Retrieving resources
 
-.The resource must support the following cases:
-* *Existence filter*: collect the resources *where the key exists*.
-* *!Existence filter*: collect the resources *where the key does not exist*.
-* *Key-value filter*: collect the resources *where the key exists* and the *value matches*.
+List endpoints of labeled resources accept a `labels` filter in the `key=value` format, for example `?labels=department=sales`.
+Use a JSON list to match any of several values, for example `?labels=regions=["emea","apac"]`.
+
+.The filter matches as follows:
+* A resource matches a `key=value` filter when the label has that value, or when the value is in the label's list of values.
+* A resource matches a list filter when any of the listed values matches.
+* When you filter by several keys, a resource must match all of them.
+* A filter with an empty value is ignored.
+
+== Using labels in expressions
+
+How you read a label depends on where the expression runs.
+
+=== Visibility conditions
+
+Visibility conditions of page layouts, page blocks and buttons receive the resource as plain data, the same as the API returns it.
+A label is its value: a string, or a list of strings.
+
+.Examples:
+[source]
+----
+user.labels.department == "sales"
+user.labels["my-label"] == "sales"
+user.labels.regions[0] == "emea"
+"emea" in user.labels.regions
+has(user.labels, "department")
+----
+
+[TIP]
+====
+Use the bracket notation (`user.labels["my-label"]`) for keys that contain a `-` or a `.`.
+====
+
+=== Workflows
+
+In workflows, a label is an object with two fields:
+
+`Val`::
+    The value of a label with a single value.
+`Values`::
+    The list of values of a label with multiple values.
+
+The field names are case-sensitive.
+The field that does not apply to the label is empty.
+
+The `User`, `Role`, `Template`, `ComposeNamespace` and `ComposeModule` workflow types have labels.
+
+.Reading labels in a workflow:
+[cols="2m,3"]
+|===
+| Expression | Result
+
+| user.labels["department"].Val
+| `"sales"`
+
+| user.labels.department.Val == "sales"
+| `true`
+
+| user.labels["regions"].Values
+| `["emea", "apac"]`
+
+| user.labels["regions"].Values[0]
+| `"emea"`
+
+| has(user.labels, "department")
+| `true` when the label is set
+|===
+
+[NOTE]
+====
+Reading a label that is not set fails the expression.
+Use `has` to check if the label is set first.
+The `in` operator does not work with `Values`.
+====
+
+To set a label, use an expression step with the label as the target:
+
+.Setting labels in a workflow:
+[cols="2m,1m,3m,3"]
+|===
+| Target | Type | Expression | Result
+
+| user.labels.department
+| String
+| "sales"
+| Sets a single value; other labels are kept.
+
+| user.labels.regions
+| Array
+| ["emea", "apac"]
+| Sets multiple values; other labels are kept.
+
+| user.labels
+| Any
+| {"department": "sales", "regions": ["emea"]}
+| Replaces all labels.
+|===
+
+To remove a label, set `user.labels` to the labels you want to keep.
+
+Changing the labels in a workflow changes only the workflow variable.
+To save them, pass the resource to the matching update function, for example `usersUpdate` for a user.
 
 == Access control
 

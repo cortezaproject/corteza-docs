@@ -43,6 +43,14 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/5122ff7f9"
       ]
+    },
+    {
+      "what": [
+        "setting a single resource label in a workflow, for example `user.labels.department`, failing with \"does not support value assigning\", and assigning a whole set of labels failing unless the expression type was KV"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/517e46bee"
+      ]
     }
   ],
   "security": [

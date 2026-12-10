@@ -19,10 +19,10 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}517e46b[`517e46b`]).
 * Fixed integration gateway profiler modes (Disabled, Enabled as filter, Enabled for all routes) always showing in English instead of the selected language
 ({CORTEZA_COMMIT_BASE}a37b552[`a37b552`]).
+* Fixed Czech, Brazilian Portuguese and Arabic translations missing from release builds
+({CORTEZA_COMMIT_BASE}4052038[`4052038`]).
 
 .[#2026_09_01-security]#<<2026_09_01-security,Security:>>#
-* Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging a route requires permission to update it, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36
-({CORTEZA_COMMIT_BASE}16ae6a0[`16ae6a0`], {CORTEZA_COMMIT_BASE}b3315b0[`b3315b0`]).
 * Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging the captured requests of a route requires permission to update it and purging all of them requires permission to update every profiled route, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36
 ({CORTEZA_COMMIT_BASE}16ae6a0[`16ae6a0`], {CORTEZA_COMMIT_BASE}b3315b0[`b3315b0`], {CORTEZA_COMMIT_BASE}aeb0f0d[`aeb0f0d`]).
 * Blocked IPv6 forms of restricted IPv4 addresses in HTTP requests to user controlled destinations. IPv4-compatible, IPv4-translated, local-use NAT64 and Teredo addresses are now checked against the IPv4 address they carry, the Azure platform address 168.63.129.16 is blocked as a cloud metadata endpoint, and the private restriction also blocks the special-purpose ranges IANA lists as not globally reachable, addressing GHSA-r2c9-83g6-mvgm
@@ -39,3 +39,11 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}8ab7749[`8ab7749`]).
 * Updated the dependencies of Corredor and the JavaScript library. follow-redirects let a redirect to another origin keep the authorization header of requests to the API, moment let a crafted locale name load files outside its locale directory, and fast-copy and qs could exhaust the stack or crash on crafted values
 ({CORTEZA_COMMIT_BASE}7800d64[`7800d64`], {SERVER_CORREDOR_COMMIT_BASE}1badc34[`1badc34`]).
+* Required permission to read a Compose namespace, module, page, page layout or chart for listing its translations
+({CORTEZA_COMMIT_BASE}e58c347[`e58c347`]).
+* Required permission to search connections for listing the connections offered in data privacy requests
+({CORTEZA_COMMIT_BASE}fdf8447[`fdf8447`]).
+* Enforced field read permissions on record list paging. A page cursor that refers to a field the user cannot read is now refused
+({CORTEZA_COMMIT_BASE}ccf4e9d[`ccf4e9d`]).
+* Kept masked user e-mails and names out of user search, sorting and paging. Users who see them masked can no longer find, sort or page users by them
+({CORTEZA_COMMIT_BASE}2683f85[`2683f85`]).

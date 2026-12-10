@@ -59,18 +59,17 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/a37b5524f"
       ]
+    },
+    {
+      "what": [
+        "Czech, Brazilian Portuguese and Arabic translations missing from release builds"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/405203857"
+      ]
     }
   ],
   "security": [
-    {
-      "what": [
-        "Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging a route requires permission to update it, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36"
-      ],
-      "refs": [
-        "https://github.com/cortezaproject/corteza/commit/16ae6a025",
-        "https://github.com/cortezaproject/corteza/commit/b3315b082"
-      ]
-    },
     {
       "what": [
         "Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging the captured requests of a route requires permission to update it and purging all of them requires permission to update every profiled route, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36"
@@ -136,6 +135,38 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/7800d64db",
         "https://github.com/cortezaproject/corteza-server-corredor/commit/1badc34"
+      ]
+    },
+    {
+      "what": [
+        "Required permission to read a Compose namespace, module, page, page layout or chart for listing its translations"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/e58c3476f"
+      ]
+    },
+    {
+      "what": [
+        "Required permission to search connections for listing the connections offered in data privacy requests"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/fdf844705"
+      ]
+    },
+    {
+      "what": [
+        "Enforced field read permissions on record list paging. A page cursor that refers to a field the user cannot read is now refused"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/ccf4e9d23"
+      ]
+    },
+    {
+      "what": [
+        "Kept masked user e-mails and names out of user search, sorting and paging. Users who see them masked can no longer find, sort or page users by them"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/2683f85b6"
       ]
     }
   ]

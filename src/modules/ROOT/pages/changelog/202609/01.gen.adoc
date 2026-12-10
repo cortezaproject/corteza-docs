@@ -2,7 +2,7 @@ include::ROOT:partial$variables.adoc[]
 
 = `2026.9.1`
 
-*Released on*: `TBD`
+*Released on*: `2026.12.10`
 
 [IMPORTANT]
 ====

@@ -17,6 +17,8 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}5122ff7[`5122ff7`]).
 * Fixed setting a single resource label in a workflow, for example `user.labels.department`, failing with "does not support value assigning", and assigning a whole set of labels failing unless the expression type was KV
 ({CORTEZA_COMMIT_BASE}517e46b[`517e46b`]).
+* Fixed integration gateway profiler modes (Disabled, Enabled as filter, Enabled for all routes) always showing in English instead of the selected language
+({CORTEZA_COMMIT_BASE}a37b552[`a37b552`]).
 
 .[#2026_09_01-security]#<<2026_09_01-security,Security:>>#
 * Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging a route requires permission to update it, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36

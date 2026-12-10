@@ -51,6 +51,14 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/517e46bee"
       ]
+    },
+    {
+      "what": [
+        "integration gateway profiler modes (Disabled, Enabled as filter, Enabled for all routes) always showing in English instead of the selected language"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/a37b5524f"
+      ]
     }
   ],
   "security": [

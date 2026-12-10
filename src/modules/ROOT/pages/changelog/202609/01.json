@@ -2,6 +2,13 @@
   "meta": {
     "releasedOn": "TBD"
   },
+  "important": [
+    {
+      "note": [
+        "Auth page forms, such as sign-in, now check the origin they are submitted from. Make sure `AUTH_BASE_URL` (derived from `DOMAIN` when not set) points to the public address of the server, and set `HTTP_SSL_TERMINATED=true` when a proxy terminates HTTPS in front of it; otherwise submissions can be refused with \"Forbidden - origin invalid\""
+      ]
+    }
+  ],
   "fixed": [
     {
       "what": [

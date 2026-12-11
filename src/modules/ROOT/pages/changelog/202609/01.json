@@ -7,6 +7,21 @@
       "note": [
         "Auth page forms, such as sign-in, now check the origin they are submitted from. Make sure `AUTH_BASE_URL` (derived from `DOMAIN` when not set) points to the public address of the server, and set `HTTP_SSL_TERMINATED=true` when a proxy terminates HTTPS in front of it; otherwise submissions can be refused with \"Forbidden - origin invalid\""
       ]
+    },
+    {
+      "note": [
+        "Release builds embed English translations only; German and French are no longer embedded. To use any other language, clone the https://github.com/cortezaproject/corteza-locale[corteza-locale] repository and point `LOCALE_PATH` to its `src` directory, see xref:devops-guide:i18n/index.adoc[internationalization]. The server does not start when the first language in `LOCALE_LANGUAGES` is not available"
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "what": [
+        "release builds to embed English translations only"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/6de8f55e8"
+      ]
     }
   ],
   "fixed": [
@@ -69,10 +84,10 @@
     },
     {
       "what": [
-        "Czech, Brazilian Portuguese and Arabic translations missing from release builds"
+        "the server failing to start when a translation file of an enabled language had no content"
       ],
       "refs": [
-        "https://github.com/cortezaproject/corteza/commit/405203857"
+        "https://github.com/cortezaproject/corteza/commit/14546b902"
       ]
     }
   ],

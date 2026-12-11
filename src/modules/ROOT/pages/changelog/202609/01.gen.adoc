@@ -8,7 +8,12 @@ include::ROOT:partial$variables.adoc[]
 ====
 .[#2026_09_01-important]#<<2026_09_01-important,Important upgrade notes:>>#
 * Auth page forms, such as sign-in, now check the origin they are submitted from. Make sure `AUTH_BASE_URL` (derived from `DOMAIN` when not set) points to the public address of the server, and set `HTTP_SSL_TERMINATED=true` when a proxy terminates HTTPS in front of it; otherwise submissions can be refused with "Forbidden - origin invalid".
+* Release builds embed English translations only; German and French are no longer embedded. To use any other language, clone the https://github.com/cortezaproject/corteza-locale[corteza-locale] repository and point `LOCALE_PATH` to its `src` directory, see xref:devops-guide:i18n/index.adoc[internationalization]. The server does not start when the first language in `LOCALE_LANGUAGES` is not available.
 ====
+
+.[#2026_09_01-changed]#<<2026_09_01-changed,Changed:>>#
+* Changed release builds to embed English translations only
+({CORTEZA_COMMIT_BASE}6de8f55[`6de8f55`]).
 
 .[#2026_09_01-fixed]#<<2026_09_01-fixed,Fixed:>>#
 * Fixed triggers of a workflow that was disabled or deleted while it had issues staying active until the server restarted, failing every matching record save with "invalid ID"
@@ -25,8 +30,8 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}517e46b[`517e46b`]).
 * Fixed integration gateway profiler modes (Disabled, Enabled as filter, Enabled for all routes) always showing in English instead of the selected language
 ({CORTEZA_COMMIT_BASE}a37b552[`a37b552`]).
-* Fixed Czech, Brazilian Portuguese and Arabic translations missing from release builds
-({CORTEZA_COMMIT_BASE}4052038[`4052038`]).
+* Fixed the server failing to start when a translation file of an enabled language had no content
+({CORTEZA_COMMIT_BASE}14546b9[`14546b9`]).
 
 .[#2026_09_01-security]#<<2026_09_01-security,Security:>>#
 * Required permissions on the integration gateway profiler, which let anyone read requests captured on profiled routes, including their headers and bodies, and purge them. Listing and reading captured requests now requires permission to search gateway routes and to read the route, purging the captured requests of a route requires permission to update it and purging all of them requires permission to update every profiled route, and authorization and cookie headers are masked in captured requests, addressing GHSA-jh2q-5956-pf36

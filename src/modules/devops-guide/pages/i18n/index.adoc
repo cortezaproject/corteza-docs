@@ -5,9 +5,11 @@ include::ROOT:partial$variables.adoc[]
 {PRODUCT_NAME} allows you to fully translate most aspect of the system.
 From the <<ui-translations,user interface>> to custom <<resource-translations,{APP_NAME_COMPOSE} configurations>> such as modules and their fields.
 
-User interface translations are provided via static `.yaml` files, which are bundled into the `corteza-server` docker image.
+User interface translations are provided via static `.yaml` files.
+Only English translations are bundled into the `corteza-server` docker image.
+Translations for other languages are available in the https://github.com/cortezaproject/corteza-locale[corteza-locale] repository.
 
-If you wish to upload additional or modified translations, you need to do some server-side configuration.
+If you wish to use another language, or upload additional or modified translations, you need to do some server-side configuration.
 
 == Configuring the System
 

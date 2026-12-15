@@ -58,3 +58,5 @@ include::ROOT:partial$variables.adoc[]
 ({CORTEZA_COMMIT_BASE}ccf4e9d[`ccf4e9d`]).
 * Kept masked user e-mails and names out of user search, sorting and paging. Users who see them masked can no longer find, sort or page users by them
 ({CORTEZA_COMMIT_BASE}2683f85[`2683f85`]).
+* Refused page cursors with keys outside the sort of the list they page, addressing GHSA-8j8r-v4vw-x43q
+({CORTEZA_COMMIT_BASE}9298810[`9298810`], {CORTEZA_COMMIT_BASE}4dc5e6f[`4dc5e6f`]).

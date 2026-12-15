@@ -190,6 +190,15 @@
       "refs": [
         "https://github.com/cortezaproject/corteza/commit/2683f85b6"
       ]
+    },
+    {
+      "what": [
+        "Refused page cursors with keys outside the sort of the list they page, addressing GHSA-8j8r-v4vw-x43q"
+      ],
+      "refs": [
+        "https://github.com/cortezaproject/corteza/commit/9298810d7",
+        "https://github.com/cortezaproject/corteza/commit/4dc5e6fc5"
+      ]
     }
   ]
 }
